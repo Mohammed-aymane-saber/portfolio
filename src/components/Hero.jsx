@@ -105,7 +105,7 @@ const Hero = () => {
                             <div className="absolute -inset-1 bg-gradient-to-r from-primary-600 to-primary-400 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
                             <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-gray-800 shadow-2xl">
                                 <img
-                                    src="/profile.png"
+                                    src="/profile.jpeg"
                                     alt="Mohammed Aymane Saber"
                                     className="w-full h-full object-cover transition-all duration-500 transform hover:scale-105"
                                 />
