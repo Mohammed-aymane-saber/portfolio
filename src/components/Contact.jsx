@@ -102,14 +102,15 @@ const Contact = () => {
                             <div className="space-y-4">
                                 {contacts.map((contact, index) => (
                                     contact.isCopy ? (
-                                        <motion.div
+                                        <motion.button
                                             key={index}
+                                            type="button"
                                             onClick={contact.action}
                                             initial={{ opacity: 0, x: -20 }}
                                             whileInView={{ opacity: 1, x: 0 }}
                                             viewport={{ once: true }}
                                             transition={{ delay: index * 0.1 }}
-                                            className="flex items-center gap-4 p-4 bg-gray-900/50 border border-gray-800 rounded-2xl hover:border-primary-500/50 transition-all group cursor-pointer"
+                                            className="w-full text-left flex items-center gap-4 p-4 bg-gray-900/50 border border-gray-800 rounded-2xl hover:border-primary-500/50 transition-all group cursor-pointer"
                                         >
                                             <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center text-primary-500 group-hover:bg-primary-500/20 transition-colors">
                                                 {contact.icon}
@@ -120,7 +121,7 @@ const Contact = () => {
                                                     {copied ? (isEn ? "Copied!" : "Copié !") : contact.value}
                                                 </p>
                                             </div>
-                                        </motion.div>
+                                        </motion.button>
                                     ) : (
                                         <motion.a
                                             key={index}
@@ -162,11 +163,12 @@ const Contact = () => {
                         <div className="bg-gray-900/50 border border-gray-800 p-8 rounded-3xl">
                             <form onSubmit={onSubmit} className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2 font-mono">
+                                    <label htmlFor="contact-name" className="block text-sm font-medium text-gray-400 mb-2 font-mono">
                                         {isEn ? 'NAME' : 'NOM'}
                                     </label>
                                     <input
                                         type="text"
+                                        id="contact-name"
                                         name="name"
                                         required
                                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors"
@@ -174,9 +176,10 @@ const Contact = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2 font-mono">EMAIL</label>
+                                    <label htmlFor="contact-email" className="block text-sm font-medium text-gray-400 mb-2 font-mono">EMAIL</label>
                                     <input
                                         type="email"
+                                        id="contact-email"
                                         name="email"
                                         required
                                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors"
@@ -184,9 +187,10 @@ const Contact = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2 font-mono">MESSAGE</label>
+                                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-400 mb-2 font-mono">MESSAGE</label>
                                     <textarea
                                         name="message"
+                                        id="contact-message"
                                         rows="4"
                                         required
                                         className="w-full bg-gray-950 border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors"

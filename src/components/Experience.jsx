@@ -61,6 +61,17 @@ const Experience = () => {
                     </div>
                 </motion.div>
 
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="impact-banner"
+                >
+                    <div><span>{t('experience.finopsLabel')}</span><p>{t('experience.finopsNote')}</p></div>
+                    <strong>{t('experience.finopsAmount')}<span> / {t('experience.month')}</span></strong>
+                    <div className="impact-clouds"><b>AWS</b><b>AZURE</b></div>
+                </motion.div>
+
                 <div className="max-w-4xl mx-auto">
                     {experiences.map((exp, index) => (
                         <motion.div

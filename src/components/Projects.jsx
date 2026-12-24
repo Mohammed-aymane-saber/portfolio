@@ -2,18 +2,24 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-const Projects = () => {
+const Projects = ({ showAll = false }) => {
     const { t, i18n } = useTranslation();
     const isEn = i18n.language.startsWith('en');
     const [selectedProject, setSelectedProject] = useState(null);
 
     // Prevent scroll when modal is open
     useEffect(() => {
-        if (selectedProject) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
+        if (!selectedProject) {
+            document.body.style.overflow = '';
+            return undefined;
         }
+        document.body.style.overflow = 'hidden';
+        const handleKeyDown = (event) => { if (event.key === 'Escape') setSelectedProject(null); };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', handleKeyDown);
+        };
     }, [selectedProject]);
 
     const projects = useMemo(() => [
@@ -42,7 +48,7 @@ const Projects = () => {
             github: 'https://github.com/Mohammed-aymane-saber/VerdeNet',
             image: '/projects/verdenet.png',
             highlights: ['Laravel 12 & Vue 3', isEn ? 'Real-Time Notifications' : 'Notifications Temps Réel', isEn ? 'Multi-role Management' : 'Gestion Multi-rôles', 'Docker-Ready'],
-            gridSize: 'lg:col-span-2'
+            gridSize: 'lg:col-span-1'
         },
         {
             id: 2,
@@ -98,7 +104,7 @@ const Projects = () => {
             github: 'https://github.com/Mohammed-aymane-saber/CI-CD_Pipeline',
             highlights: ['Automated AWS Deployment', 'Docker Health Monitoring', 'Real-time Algorithmics', 'DevOps Infrastructure'],
             image: '/projects/devops.png',
-            gridSize: 'lg:col-span-1'
+            gridSize: 'lg:col-span-2'
         },
 
         {
@@ -252,11 +258,12 @@ const Projects = () => {
                     <p className="text-gray-400 font-mono text-sm uppercase tracking-widest border-l-2 border-primary-500 pl-4">
                         {t('projects.subtitle')}
                     </p>
+                    {showAll && <div className="projects-page-actions"><a className="projects-back-link" href="/#home">← {isEn ? 'Back to portfolio' : 'Retour au portfolio'}</a><a className="projects-shell-link" href="/#shell-terminal">⌘ {isEn ? 'Back to shell' : 'Retour au shell'}</a></div>}
                 </motion.div>
 
                 {/* Bento Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {projects.map((project, index) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {(showAll ? [projects[2], projects[0], projects[1], ...projects.slice(3)] : [projects[2], projects[0], projects[1]]).map((project, index) => (
                         <motion.div
                             key={project.id}
                             layoutId={`project-${project.id}`}
@@ -265,7 +272,11 @@ const Projects = () => {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
                             onClick={() => setSelectedProject(project)}
-                            className={`group cursor-pointer relative overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/40 hover:border-primary-500/50 transition-all duration-500 ${project.gridSize} h-[280px] sm:h-[320px] md:h-[400px]`}
+                            onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedProject(project); } }}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`${project.title} — ${isEn ? 'view case study' : 'voir l’étude de cas'}`}
+                            className={`project-tile group cursor-pointer relative overflow-hidden rounded-2xl border border-gray-800 bg-gray-900/40 hover:border-primary-500/50 transition-all duration-500 ${project.gridSize} h-[280px] sm:h-[320px] md:h-[400px]`}
                         >
                             {/* Background Image with Overlay */}
                             <div className="absolute inset-0">
@@ -305,6 +316,8 @@ const Projects = () => {
                     ))}
                 </div>
 
+                {!showAll && <div className="projects-more-wrap"><a className="projects-more-link" href="/projects">{isEn ? 'Explore all projects' : 'Découvrir tous les projets'} <span>↗</span></a><p>{isEn ? `${projects.length - 3} more projects in the archive` : `${projects.length - 3} autres projets dans l’archive`}</p></div>}
+
                 {/* Technical Detail Modal */}
                 <AnimatePresence>
                     {selectedProject && (
@@ -319,10 +332,14 @@ const Projects = () => {
 
                             <motion.div
                                 layoutId={`project-${selectedProject.id}`}
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="project-dialog-title"
                                 className="relative bg-gray-900 border border-gray-800 rounded-3xl w-full max-w-5xl max-h-[90vh] md:max-h-[85vh] overflow-y-auto overflow-x-hidden shadow-2xl"
                             >
                                 <button
                                     onClick={() => setSelectedProject(null)}
+                                    aria-label={isEn ? 'Close project details' : 'Fermer les détails du projet'}
                                     className="absolute top-4 right-4 md:top-6 md:right-6 z-20 p-2 text-gray-400 hover:text-white bg-gray-800/80 md:bg-gray-800/50 rounded-full backdrop-blur-md transition-colors border border-white/5"
                                 >
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -364,7 +381,7 @@ const Projects = () => {
                                                 <div className="flex flex-col gap-6 mb-8">
                                                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                                                         <div>
-                                                            <h3 className="text-2xl md:text-4xl font-bold text-white mb-2 leading-tight">
+                                                            <h3 id="project-dialog-title" className="text-2xl md:text-4xl font-bold text-white mb-2 leading-tight">
                                                                 {selectedProject.title}
                                                             </h3>
                                                             <p className="text-primary-400 font-mono text-[10px] md:text-xs uppercase tracking-widest">{isEn ? 'TECHNICAL PROJECT FILE' : 'DOSSIER TECHNIQUE PROJET'}</p>

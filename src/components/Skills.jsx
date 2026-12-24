@@ -44,6 +44,10 @@ const Skills = () => {
 
     const skillCategories = [
         {
+            title: isEn ? 'Cloud & DevOps' : 'Cloud & DevOps',
+            skills: ['AWS', 'Azure', 'Docker', 'CI/CD', 'Terraform', 'Kubernetes', 'Prometheus', 'Grafana', 'Linux']
+        },
+        {
             title: isEn ? 'Backend' : 'Développement Backend',
             skills: ['Laravel', 'Java', 'Node.js', 'ASP.NET Core', 'Spring Boot', 'REST API', 'Design Patterns', 'MVC Architecture', 'OOP']
         },
@@ -52,11 +56,7 @@ const Skills = () => {
             skills: ['React', 'JavaScript', 'Angular', 'Vue', 'Next', 'API Integration', 'Responsive Design', 'Tailwind CSS']
         },
         {
-            title: isEn ? 'DevOps' : 'Opérations de Développement',
-            skills: ['Docker', 'AWS', 'CI/CD', 'Azure', 'Git', 'Terraform', 'Kubernetes', 'Prometheus', 'Grafana']
-        },
-        {
-            title: isEn ? 'Database' : 'Base de données',
+            title: isEn ? 'Data & Storage' : 'Données & stockage',
             skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server', 'Oracle Database']
         },
         {

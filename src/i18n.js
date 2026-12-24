@@ -28,14 +28,14 @@ i18n
 
                     about: {
                         title: "About Me",
-                        subtitle: "Software Engineer & DevOps Enthusiast",
+                        subtitle: "Cloud & DevOps Engineering Student",
                         mindset: "The Engineering Mindset",
                         path: "Academic Path",
                         focus: "Current Focus",
                         availability: "Open for Opportunities",
                         availabilityDesc: "Ready for Internship / Junior Roles",
-                        p1: "I focus on building <1>Full-stack applications</1> with a strong emphasis on clean architecture, scalability, and reliable performance. My objective is to effectively connect complex backend systems with intuitive and seamless user experiences.",
-                        p2: "My approach combines <1>modern backend frameworks</1> such as Laravel and ASP.NET Core with <1>reactive frontends</1> built using React, Vue, and Next.js.",
+                        p1: "I am an engineering student focused on <1>Cloud and DevOps</1>, with a strong interest in reliable infrastructure, automation, and systems that are straightforward to operate.",
+                        p2: "My software engineering background helps me understand the applications behind the infrastructure, from <1>backend APIs</1> to reactive frontends built with React, Vue, and Next.js.",
                         p3: "I strongly value <1>infrastructure-as-code</1> and automation. From designing secure RESTful APIs to containerizing complete application environments with <1>Docker</1>, I aim to maintain consistency across development, testing, and production stages.",
                         p4: "On the <1>DevOps</1> side, I work with automated CI/CD pipelines using <1>GitHub Actions</1> and have hands-on experience deploying and managing applications on cloud platforms such as <1>AWS and Azure</1>."
                     },
@@ -43,6 +43,10 @@ i18n
                     experience: {
                         title: "Experience",
                         subtitle: "My Professional Journey",
+                        finopsLabel: "ESTIMATED RECURRING SAVINGS IDENTIFIED",
+                        finopsNote: "Potential savings quantified across cloud resources during a FinOps analysis.",
+                        finopsAmount: "~$9K",
+                        month: "month",
 
                         jinglepay: {
                             role: "Cloud Engineer Intern",
@@ -136,14 +140,14 @@ i18n
 
                     about: {
                         title: "À Propos",
-                        subtitle: "Ingénieur Logiciel & Passionné DevOps",
+                        subtitle: "Étudiant ingénieur Cloud & DevOps",
                         mindset: "L'état d'esprit Ingénieur",
                         path: "Parcours Académique",
                         focus: "Focus Actuel",
                         availability: "Disponible",
                         availabilityDesc: "Prêt pour stage / poste Junior",
-                        p1: "Je me concentre sur la création d'<1>applications Full-stack</1> avec un fort accent sur l'architecture propre, la scalabilité et la performance fiable. Mon objectif est de connecter efficacement des systèmes backend complexes à des expériences utilisateur intuitives.",
-                        p2: "Mon approche combine des <1>frameworks backend modernes</1> tels que Laravel et ASP.NET Core avec des <1>frontends réactifs</1> construits avec React, Vue et Next.js.",
+                        p1: "Je suis étudiant ingénieur, spécialisé dans le <1>Cloud et le DevOps</1>, avec un intérêt particulier pour l'infrastructure fiable, l'automatisation et les systèmes faciles à exploiter.",
+                        p2: "Ma formation en génie logiciel m'aide à comprendre les applications derrière l'infrastructure, des <1>API backend</1> aux interfaces réactives conçues avec React, Vue et Next.js.",
                         p3: "J'accorde une grande importance à l'<1>infrastructure-as-code</1> et à l'automatisation. De la conception d'API REST sécurisées à la conteneurisation d'environnements d'application complets avec <1>Docker</1>, je vise à maintenir la cohérence entre les étapes de développement, de test et de production.",
                         p4: "Côté <1>DevOps</1>, je travaille avec des pipelines CI/CD automatisés via <1>GitHub Actions</1> et j'ai une expérience pratique du déploiement et de la gestion d'applications sur des plateformes cloud comme <1>AWS et Azure</1>."
                     },
@@ -151,6 +155,10 @@ i18n
                     experience: {
                         title: "Expérience",
                         subtitle: "Mon Parcours Professionnel",
+                        finopsLabel: "ÉCONOMIES RÉCURRENTES ESTIMÉES IDENTIFIÉES",
+                        finopsNote: "Économies potentielles quantifiées sur les ressources cloud lors d’une analyse FinOps.",
+                        finopsAmount: "≈ 9,7 k$",
+                        month: "mois",
 
                         jinglepay: {
                             role: "Stagiaire Cloud Engineer",
